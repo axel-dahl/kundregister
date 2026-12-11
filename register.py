@@ -7,9 +7,6 @@ class DuplicateCustomerError(Exception):
         super().__init__(f" Kund ID:{customer_id}, finns redan.")
           
         
-
-
-
 class CustomerRegister:
     def __init__(self):
         self._customers =[]     # varje nytt register startar med en tom kundlista
