@@ -31,27 +31,9 @@ class CompanyCustomer(Customer):
     def label(self):
         return "Företagskund"
 
-class CustomerRegister:
-    def __init__(self):
-        self._customers =[]
-
-    def add(self, customer):
-        if not isinstance(customer, Customer):
-            raise TypeError("Registret tar bara kunder")
-        self._customers.append(customer)
-
-    def list_all(self):
-        return list(self._customers)
 
 
-register=CustomerRegister()
-register.add(PrivateCustomer("C87593", "Sofia Martinez", "martinez@mail.exemple", "Värnamo", 2.0, False, "19850101"))
-register.add(PrivateCustomer("C58834", "Liam Oconnor", "liamoconnor@mail.exemple", "Umeå", 5.0, True, "19750101"))
-register.add(CompanyCustomer("C86989", "Crypto Coin AB", "compliance@cryptocoin.example", "Göteborg", 7.5, "64990", "2025-09-25", "559412-3387"))
-register.add(CompanyCustomer("C39290", "Norrsken Data AB", "ekonomi@norrskendata.exemple", "Malmö", 2.5, "62010", "2004-02-22", "556734-2190"))
 
 
-for customer in register.list_all():
-    print(customer.label(), customer)
 
 
