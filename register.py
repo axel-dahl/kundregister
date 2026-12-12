@@ -1,4 +1,5 @@
 from customer import Customer #Importerar Customerklassen från customer.py
+import csv
 
 class DuplicateCustomerError(Exception):
      """Kastas när ett kund-id redan finns i registret."""
@@ -24,3 +25,6 @@ class CustomerRegister:
 
     def list_all(self):
         return list(self._customers) # returnerar en kopia av kundlistan till den som anropar (här main.py)
+
+
+    

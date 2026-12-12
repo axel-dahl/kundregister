@@ -49,7 +49,7 @@ class PrivateCustomer(Customer):
         self.personal_id=personal_id
 
     def label(self):
-        return "Privatkund"
+        return "privat"
 
 class CompanyCustomer(Customer):
     def __init__(self, customer_id, name, email, city, risk_rating, sni_code, incorporation_date, org_number):
@@ -59,7 +59,7 @@ class CompanyCustomer(Customer):
         self.org_number=org_number
 
     def label(self):
-        return "Företagskund"
+        return "företag"
 
 
 
