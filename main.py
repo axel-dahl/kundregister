@@ -12,9 +12,9 @@ register.add(CompanyCustomer("C39290", "Norrsken Data AB", "ekonomi@norrskendata
 # this part creates a list of the objekts and writes into the CSV file
 with open("kunder.csv", "w", encoding="utf-8", newline="") as file: # "with open" opens CSV from writing
     writer = csv.writer(file) # creates a csv writer and saves it in the variable "writer"
-    writer.writerow(["customer_id", "name", "email", "city"]) #writes one row (the header)
+    writer.writerow(["customer_type","customer_id", "name", "email", "city"]) #writes one row (the header)
     for customer in register.list_all(): # a loop runs int the register of oll customers
-        row = [customer.customer_id, customer.name, customer.email, customer.city] # row creates list with all the customers values
+        row = [customer.label(), customer.customer_id, customer.name, customer.email, customer.city] # row creates list with all the customers values
         writer.writerow(row) # writes one customer row every loop
 with open("kunder.csv", encoding="utf-8", newline="") as file: # "With open" makes the CSV file available for reading
     reader = csv.reader(file) # creates a csv reader and saces it in the variable "reader"
@@ -22,5 +22,5 @@ with open("kunder.csv", encoding="utf-8", newline="") as file: # "With open" mak
     print("Header:", header) #prints the header one time
     
     for row in reader: 
-            print(row[0], row[3])# a loop that loops through the CSV file and prints the ID and and city for each customer
+       print(row[0], row[1], row[4])# a loop that loops through the CSV file and prints the customer segment, the ID and and city for each customer
 
