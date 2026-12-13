@@ -1,4 +1,4 @@
-from customer import Customer #Importerar Customerklassen från customer.py
+from customer import Customer, PrivateCustomer, CompanyCustomer
 import csv
 
 class DuplicateCustomerError(Exception):
@@ -27,20 +27,42 @@ class CustomerRegister:
 
     def save_csv(self, path):
         """Save all customers to a CSV file with a header row."""
-        with open(path, "w", encoding="utf-8", newline="") as file:  # opens the CSV file for writing
-            writer = csv.writer(file)  # creates a csv writer and saves it in the variable "writer"
-            writer.writerow(["customer_type", "customer_id", "name", "email", "city", "risk_rating",
-                             "is_pep", "personal_id",
-                             "sni_code", "incorporation_date", "org_number"])  # writes one row (the header)
-            for customer in self._customers:  # loops through all customers in the register
-                if customer.label() == "privat":
-                    row = [customer.label(), customer.customer_id, customer.name, customer.email,
-                           customer.city, customer.risk_rating,
-                           customer.is_pep, customer.personal_id,
-                           "", "", ""]
-                elif customer.label() == "företag":
-                    row = [customer.label(), customer.customer_id, customer.name, customer.email,
-                           customer.city, customer.risk_rating,
-                           "", "",
-                           customer.sni_code, customer.incorporation_date, customer.org_number]
-                writer.writerow(row)  # writes this customer's row (runs once per customer)
+        try:
+                with open(path, "w", encoding="utf-8", newline="") as file:  # opens the CSV file for writing
+                    writer = csv.writer(file)  # creates a csv writer and saves it in the variable "writer"
+                    writer.writerow(["customer_type", "customer_id", "name", "email", "city", "risk_rating",
+                                    "is_pep", "personal_id",
+                                    "sni_code", "incorporation_date", "org_number"])  # writes one row (the header)
+                    for customer in self._customers:  # loops through all customers in the register
+                        if customer.label() == "privat":
+                            row = [customer.label(), customer.customer_id, customer.name, customer.email,
+                                customer.city, customer.risk_rating,
+                                customer.is_pep, customer.personal_id,
+                                "", "", ""]
+                        elif customer.label() == "företag":
+                            row = [customer.label(), customer.customer_id, customer.name, customer.email,
+                                customer.city, customer.risk_rating,
+                                "", "",
+                                customer.sni_code, customer.incorporation_date, customer.org_number]
+                        writer.writerow(row)  # writes this customer's row (runs once per customer)
+        except OSError: 
+           print(f"Could not save to {path}")
+
+    def load_csv(self, path):
+        """Read customers from a CSV file and add them to the register."""
+        with open(path, encoding="utf-8", newline="") as file:  # opens the CSV file for reading
+            reader = csv.reader(file)  # creates a csv reader and saves it in the variable "reader"
+            header = next(reader)  # saves the header row in the variable "header"
+           
+
+            for row in reader:
+                if row[0] == "privat":
+                    customer = PrivateCustomer(row[1], row[2], row[3], row[4],
+                                               float(row[5]),
+                                               row[6] == "True",
+                                               row[7])
+                elif row[0] == "företag":
+                    customer = CompanyCustomer(row[1], row[2], row[3], row[4],
+                                               float(row[5]),
+                                               row[8], row[9], row[10])
+                self.add(customer)

@@ -11,11 +11,9 @@ register.add(CompanyCustomer("C39290", "Norrsken Data AB", "ekonomi@norrskendata
 
 register.save_csv("kunder.csv") #
 
-with open("kunder.csv", encoding="utf-8", newline="") as file: # "With open" makes the CSV file available for reading
-    reader = csv.reader(file) # creates a csv reader and saces it in the variable "reader"
-    header = next(reader) # Saves the header in the header variable
-    print("Header:", header) #prints the header one time
-    
-    for row in reader: 
-       print(row[0], row[1], row[4])# a loop that loops through the CSV file and prints the customer segment, the ID and and city for each customer
+new_register = CustomerRegister()
+new_register.load_csv("kunder.csv")
+
+for customer in new_register.list_all():
+    print(customer.label(), customer)
 
