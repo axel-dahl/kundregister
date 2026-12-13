@@ -19,4 +19,3 @@ try:
 except DuplicateCustomerError as error:
      print("Fångat fel:", error)
 
-print(customer)

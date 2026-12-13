@@ -15,11 +15,15 @@ register.add(CompanyCustomer("C48219", "Smakfullt Restaurang AB", "kontakt@smakf
 register.add(CompanyCustomer("C90374", "Nordbok Redovisning AB", "ekonomi@nordbok.example", "Lund", 1.5, "69201", "2008-01-15", "556748-9902"))
 # Objekt skickas in (konkret kund) som sparas i registret
 
-register.save_csv("kunder.csv") 
+#register.save_csv("kunder.csv") 
 
 new_register = CustomerRegister()
 new_register.load_csv("kunder.csv")
 
-for customer in new_register.list_all():
-    print(customer.label(), customer)
+#for customer in new_register.list_all():
+    #print(customer)
+
+result = register.find_by_name("Coin")
+
+print(result)
 

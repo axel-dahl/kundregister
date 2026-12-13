@@ -10,7 +10,10 @@ class Customer:
         return "Kund"
     
     def __str__(self):
-        return f"{self.name} har riskrating {self.risk_rating}"
+        return f"{self.label()}: {self.name} ({self.city}), riskrating {self.risk_rating}"
+
+    def __repr__(self):
+        return f"{type(self).__name__}({self.customer_id!r}, {self.name!r})"
 
     @property
     def customer_id(self):

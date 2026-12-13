@@ -57,6 +57,8 @@ class CustomerRegister:
                 
 
                     for row in reader:
+                        if not row:
+                           continue
                         if row[0] == "privat":
                             customer = PrivateCustomer(row[1], row[2], row[3], row[4],
                                                     float(row[5]),
@@ -66,10 +68,22 @@ class CustomerRegister:
                             customer = CompanyCustomer(row[1], row[2], row[3], row[4],
                                                     float(row[5]),
                                                     row[8], row[9], row[10])
+                        else:
+                            raise ValueError(f"Okänd kundtyp: {row[0]}")
                         self.add(customer)
+                        
         except FileNotFoundError:
             print(f"The file: {path} could not be found ")
         except ValueError as error:
             print(error)
         except DuplicateCustomerError as error:
             print(error)
+
+    def find_by_name(self, text):
+    
+        """Return a list of customers whose name contains text. Empty list if no match."""
+        result = [] ## skapar en tom lista
+        for customer in self._customers: #loopar igenom kunderna i listan av kunder
+            if text in customer.name: # söker om texten finns i kundens namn
+                result.append(customer) #lägger till hela kunden i result
+        return result # skickar tillbaka listan med träffar (tom om inga träffar)
