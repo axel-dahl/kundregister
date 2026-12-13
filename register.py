@@ -50,19 +50,26 @@ class CustomerRegister:
 
     def load_csv(self, path):
         """Read customers from a CSV file and add them to the register."""
-        with open(path, encoding="utf-8", newline="") as file:  # opens the CSV file for reading
-            reader = csv.reader(file)  # creates a csv reader and saves it in the variable "reader"
-            header = next(reader)  # saves the header row in the variable "header"
-           
+        try:
+                with open(path, encoding="utf-8", newline="") as file:  # opens the CSV file for reading
+                    reader = csv.reader(file)  # creates a csv reader and saves it in the variable "reader"
+                    header = next(reader)  # saves the header row in the variable "header"
+                
 
-            for row in reader:
-                if row[0] == "privat":
-                    customer = PrivateCustomer(row[1], row[2], row[3], row[4],
-                                               float(row[5]),
-                                               row[6] == "True",
-                                               row[7])
-                elif row[0] == "företag":
-                    customer = CompanyCustomer(row[1], row[2], row[3], row[4],
-                                               float(row[5]),
-                                               row[8], row[9], row[10])
-                self.add(customer)
+                    for row in reader:
+                        if row[0] == "privat":
+                            customer = PrivateCustomer(row[1], row[2], row[3], row[4],
+                                                    float(row[5]),
+                                                    row[6] == "True",
+                                                    row[7])
+                        elif row[0] == "företag":
+                            customer = CompanyCustomer(row[1], row[2], row[3], row[4],
+                                                    float(row[5]),
+                                                    row[8], row[9], row[10])
+                        self.add(customer)
+        except FileNotFoundError:
+            print(f"The file: {path} could not be found ")
+        except ValueError as error:
+            print(error)
+        except DuplicateCustomerError as error:
+            print(error)
