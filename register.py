@@ -22,9 +22,25 @@ class CustomerRegister:
         self._customers.append(customer) # om det är en kund läggs den till i listan
 
 
-
     def list_all(self):
-        return list(self._customers) # returnerar en kopia av kundlistan till den som anropar (här main.py)
+        return list(self._customers)  # returnerar en kopia av kundlistan till den som anropar (här main.py)
 
-
-    
+    def save_csv(self, path):
+        """Save all customers to a CSV file with a header row."""
+        with open(path, "w", encoding="utf-8", newline="") as file:  # opens the CSV file for writing
+            writer = csv.writer(file)  # creates a csv writer and saves it in the variable "writer"
+            writer.writerow(["customer_type", "customer_id", "name", "email", "city", "risk_rating",
+                             "is_pep", "personal_id",
+                             "sni_code", "incorporation_date", "org_number"])  # writes one row (the header)
+            for customer in self._customers:  # loops through all customers in the register
+                if customer.label() == "privat":
+                    row = [customer.label(), customer.customer_id, customer.name, customer.email,
+                           customer.city, customer.risk_rating,
+                           customer.is_pep, customer.personal_id,
+                           "", "", ""]
+                elif customer.label() == "företag":
+                    row = [customer.label(), customer.customer_id, customer.name, customer.email,
+                           customer.city, customer.risk_rating,
+                           "", "",
+                           customer.sni_code, customer.incorporation_date, customer.org_number]
+                writer.writerow(row)  # writes this customer's row (runs once per customer)
