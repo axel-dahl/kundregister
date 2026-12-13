@@ -7,29 +7,20 @@ register.add(PrivateCustomer("C87593", "Sofia Martinez", "martinez@mail.exemple"
 register.add(PrivateCustomer("C58834", "Liam Oconnor", "liamoconnor@mail.exemple", "Umeå", 5.0, True, "19750101"))
 register.add(CompanyCustomer("C86989", "Crypto Coin AB", "compliance@cryptocoin.example", "Göteborg", 7.5, "64990", "2025-09-25", "559412-3387"))
 register.add(CompanyCustomer("C39290", "Norrsken Data AB", "ekonomi@norrskendata.exemple", "Malmö", 2.5, "62010", "2004-02-22", "556734-2190"))
-
 # Objekt skickas in (konkret kund) som sparas i registret
 
-for customer in register.list_all():
-   # print(customer.label(), customer)
-   #  print(customer.name)
-   row=[customer.customer_id, customer.name, customer.email, customer.city]
-   print(row)
-with open("kunder.csv", "w", encoding="utf-8", newline="") as file:
-    writer = csv.writer(file)
-    writer.writerows(row)
+# this part creates a list of the objekts and writes into the CSV file
+with open("kunder.csv", "w", encoding="utf-8", newline="") as file: # "with open" opens CSV from writing
+    writer = csv.writer(file) # creates a csv writer and saves it in the variable "writer"
+    writer.writerow(["customer_id", "name", "email", "city"]) #writes one row (the header)
+    for customer in register.list_all(): # a loop runs int the register of oll customers
+        row = [customer.customer_id, customer.name, customer.email, customer.city] # row creates list with all the customers values
+        writer.writerow(row) # writes one customer row every loop
+with open("kunder.csv", encoding="utf-8", newline="") as file: # "With open" makes the CSV file available for reading
+    reader = csv.reader(file) # creates a csv reader and saces it in the variable "reader"
+    header = next(reader) # Saves the header in the header variable
+    print("Header:", header) #prints the header one time
+    
+    for row in reader: 
+            print(row[0], row[3])# a loop that loops through the CSV file and prints the ID and and city for each customer
 
-with open("kunder.csv", encoding="utf-8", newline="") as file:
-    reader = csv.reader(file)
-    header = next(reader)
-    print("Rubrik:", header)
-    for row in reader:
-        print(row[1], row[4])
-
-
- # Kunderna skapas här i main.py som objekt av klasserna
-# PrivateCustomer och CompanyCustomer (ritningarna finns i customer.py).
-# add() lägger in varje kundobjekt i registrets lista.
-# list_all() returnerar en kopia av listan med alla kunder.
-# Loopen går igenom kunderna en i taget och skriver ut
-# typen med label() och resten av texten via __str__.
