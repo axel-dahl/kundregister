@@ -1,5 +1,5 @@
-customer_type,customer_id,name,email,city
-privat,C87593,Sofia Martinez,martinez@mail.exemple,Värnamo
-privat,C58834,Liam Oconnor,liamoconnor@mail.exemple,Umeå
-företag,C86989,Crypto Coin AB,compliance@cryptocoin.example,Göteborg
-företag,C39290,Norrsken Data AB,ekonomi@norrskendata.exemple,Malmö
+customer_type,customer_id,name,email,city,risk_rating,is_pep,personal_id,sni_code,incorporation_date,org_number
+privat,C87593,Sofia Martinez,martinez@mail.exemple,Värnamo,2.0,False,19850101,,,
+privat,C58834,Liam Oconnor,liamoconnor@mail.exemple,Umeå,5.0,True,19750101,,,
+företag,C86989,Crypto Coin AB,compliance@cryptocoin.example,Göteborg,7.5,,,64990,2025-09-25,559412-3387
+företag,C39290,Norrsken Data AB,ekonomi@norrskendata.exemple,Malmö,2.5,,,62010,2004-02-22,556734-2190
