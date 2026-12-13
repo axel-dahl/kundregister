@@ -87,3 +87,10 @@ class CustomerRegister:
             if text in customer.name: # söker om texten finns i kundens namn
                 result.append(customer) #lägger till hela kunden i result
         return result # skickar tillbaka listan med träffar (tom om inga träffar)
+
+    def delete_customer(self, customer_id):  # customer_id skickas in som parameter
+        for existing in self._customers:  # loopar igenom kunderna i registret
+            if existing.customer_id == customer_id:  # är det här kunden med rätt id?
+                self._customers.remove(existing)  # tar bort hela kunden
+                return  # klart, avsluta metoden
+        print(f"Kund-ID {customer_id} finns inte i registret.")  # nås bara om inget id matchade   

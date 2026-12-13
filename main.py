@@ -23,7 +23,11 @@ new_register.load_csv("kunder.csv")
 #for customer in new_register.list_all():
     #print(customer)
 
-result = register.find_by_name("Coin")
+#result = register.find_by_name("Coin")
 
-print(result)
+#print(result)
+
+register.delete_customer("C87593")       # Sofia exists → no message
+print(len(register.list_all()))          # 9
+register.delete_customer("C00000")       # doesn't exist → the message
 
