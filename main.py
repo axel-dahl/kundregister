@@ -1,33 +1,83 @@
-from customer import PrivateCustomer, CompanyCustomer #importerar PrivateCustomer subklassen och CompanyCustomer subklassen från customer.py
-from register import CustomerRegister #importerar CustomerRegister klassen från register.py
-import csv
+# TODO: docstring för modulen (vad filen gör)
 
-register=CustomerRegister() # raden skapar ett objekt av klassen CustomerRegister och ger den namnet register
-register.add(PrivateCustomer("C87593", "Sofia Martinez", "martinez@mail.exemple", "Värnamo", 2.0, False, "19850101"))
-register.add(PrivateCustomer("C58834", "Liam Oconnor", "liamoconnor@mail.exemple", "Umeå", 5.0, True, "19750101"))
-register.add(PrivateCustomer("C21457", "Elin Åkesson", "elin.akesson@mail.example", "Uppsala", 1.5, False, "19920314"))
-register.add(PrivateCustomer("C64102", "Mohammed Rahimi", "m.rahimi@mail.example", "Örebro", 3.5, False, "19880722"))
-register.add(PrivateCustomer("C79831", "Karin Lindqvist", "karin.lindqvist@mail.example", "Stockholm", 6.5, True, "19631105"))
-register.add(CompanyCustomer("C86989", "Crypto Coin AB", "compliance@cryptocoin.example", "Göteborg", 7.5, "64990", "2025-09-25", "559412-3387"))
-register.add(CompanyCustomer("C39290", "Norrsken Data AB", "ekonomi@norrskendata.exemple", "Malmö", 2.5, "62010", "2004-02-22", "556734-2190"))
-register.add(CompanyCustomer("C35560", "Bergström Bygg AB", "info@bergstrombygg.example", "Västerås", 6.0, "41200", "2019-04-11", "559203-4471"))
-register.add(CompanyCustomer("C48219", "Smakfullt Restaurang AB", "kontakt@smakfullt.example", "Linköping", 5.0, "56101", "2016-08-30", "559061-2284"))
-register.add(CompanyCustomer("C90374", "Nordbok Redovisning AB", "ekonomi@nordbok.example", "Lund", 1.5, "69201", "2008-01-15", "556748-9902"))
-# Objekt skickas in (konkret kund) som sparas i registret
+from customer import PrivateCustomer, CompanyCustomer
+from register import CustomerRegister, DuplicateCustomerError
 
-#register.save_csv("kunder.csv") 
+register = CustomerRegister()
+register.load_csv("kunder.csv")  # läser in kunderna från filen vid start
 
-new_register = CustomerRegister()
-new_register.load_csv("kunder.csv")
+while True:
+    print()
+    print("1. Lägg till kund")
+    print("2. Ta bort kund")
+    print("3. Sök på namn")
+    print("4. Lista alla")
+    print("5. Spara till fil")
+    print("6. Läs in från fil")
+    print("0. Avsluta")
 
-#for customer in new_register.list_all():
-    #print(customer)
+    choice = input("Välj: ")
 
-#result = register.find_by_name("Coin")
+    if choice == "1":
+        try:
+            customer_type = input("Typ (privat/företag): ")
+            customer_id = input("Kund-ID: ")
+            name = input("Namn: ")
+            email = input("E-post: ")
+            city = input("Stad: ")
+            risk_rating = float(input("Riskrating: "))
 
-#print(result)
+            if customer_type == "privat":
+                is_pep = input("PEP (ja/nej): ") == "ja"
+                personal_id = input("Personnummer: ")
+                customer = PrivateCustomer(customer_id, name, email, city,
+                                           risk_rating, is_pep, personal_id)
+            elif customer_type == "företag":
+                sni_code = input("SNI-kod: ")
+                incorporation_date = input("Registreringsdatum: ")
+                org_number = input("Organisationsnummer: ")
+                customer = CompanyCustomer(customer_id, name, email, city,
+                                           risk_rating, sni_code, incorporation_date, org_number)
+            else:
+                raise ValueError("Typen måste vara privat eller företag.")
 
-register.delete_customer("C87593")       # Sofia exists → no message
-print(len(register.list_all()))          # 9
-register.delete_customer("C00000")       # doesn't exist → the message
+            register.add(customer)
+            print(f"{name} lades till.")
+        except ValueError as error:
+            print(f"Kunde inte lägga till kunden: {error}")
+        except DuplicateCustomerError as error:
+            print(f"Kunde inte lägga till kunden: {error}")
 
+    elif choice == "2":
+        customer_id = input("Kund-ID att ta bort: ")
+        register.delete_customer(customer_id)
+
+    elif choice == "3":
+        text = input("Sök på namn: ")
+        result = register.find_by_name(text)
+        if result == []:
+            print("Inga träffar.")
+        else:
+            for customer in result:
+                print(customer)
+
+    elif choice == "4":
+        for customer in register.list_all():
+            print(customer)
+
+    elif choice == "5":
+        register.save_csv("kunder.csv")
+        print("Registret sparades till kunder.csv.")
+
+    elif choice == "6":
+        register = CustomerRegister()
+        register.load_csv("kunder.csv")
+        print("Registret lästes in från kunder.csv.")
+
+    elif choice == "0":
+        print("Hej då!")
+        break
+
+    else:
+        print("Valet finns inte.")
+   
