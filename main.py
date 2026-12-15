@@ -1,4 +1,11 @@
-# TODO: docstring för modulen (vad filen gör)
+"""Menyprogrammet för kundregistret.
+
+I början av modulen skapas variabeln register, som blir ett nytt, tomt CustomerRegister.
+Sedan läses alla kundobjekt in till registret från CSV-filen. Med hjälp av en meny kan
+användaren ändra registret, t.ex. lägga till eller ta bort kunder. Användaren kan också
+söka på namn, lista alla kunder som finns i registret, spara och läsa in registret
+till/från CSV-filen, och avsluta menyn.
+"""
 
 from customer import PrivateCustomer, CompanyCustomer
 from register import CustomerRegister, DuplicateCustomerError
@@ -19,15 +26,24 @@ while True:
     choice = input("Välj: ")
 
     if choice == "1":
+        # I valet att lägga till en kund ligger koden i try/except, så att fel kan fångas
+        # utan att krascha programmet. Detta ifall användaren försöker lägga till en kund som
+        # inte klarar valideringen, skriver text i riskrating, eller försöker lägga till en kund som redan finns.
+        # Då kastar setter-metoderna eller float ett ValueError, eller add ett DuplicateCustomerError,
+        # och felet fångas här så att ett felmeddelande skrivs ut.
+        
         try:
             customer_type = input("Typ (privat/företag): ")
             customer_id = input("Kund-ID: ")
             name = input("Namn: ")
             email = input("E-post: ")
             city = input("Stad: ")
+            # kundens input konvereras till float eftersom att input alltid tar in text och riskrating ska vara ett tal
             risk_rating = float(input("Riskrating: "))
 
             if customer_type == "privat":
+                 # Om användaren skriver "ja" i input så blir is_pep True. Annars blir den False
+                # och kunden klassas inte som PEP.
                 is_pep = input("PEP (ja/nej): ") == "ja"
                 personal_id = input("Personnummer: ")
                 customer = PrivateCustomer(customer_id, name, email, city,
@@ -70,6 +86,9 @@ while True:
         print("Registret sparades till kunder.csv.")
 
     elif choice == "6":
+        # Ett nytt, tomt kundregister sparas i variabeln "register", dit kundlistan i CSV-filen laddas in som kundobjekt.
+        # Detta så att inte samma kunder läggs till två gånger, vilket
+        # orsakar dubbletter och kastar DuplicateCustomerError.
         register = CustomerRegister()
         register.load_csv("kunder.csv")
         print("Registret lästes in från kunder.csv.")
