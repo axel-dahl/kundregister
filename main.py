@@ -33,7 +33,7 @@ while True:
         # och felet fångas här så att ett felmeddelande skrivs ut.
         
         try:
-            customer_type = input("Typ (privat/företag): ")
+            customer_type = input("Typ (privat/företag): ").lower()
             customer_id = input("Kund-ID: ").upper()
             name = input("Namn: ")
             email = input("E-post: ")

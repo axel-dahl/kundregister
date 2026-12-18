@@ -110,11 +110,15 @@ class CustomerRegister:
         """Söker efter kunder på namn. Loopar igenom registrets lista och returnerar en ny lista
         med alla kunder vars namn innehåller söktexten, så det räcker med en del av namnet.
         Hittas ingen matchning returneras en tom lista."""
-        result = []  
-        for customer in self._customers: 
-            if text in customer.name: 
-                result.append(customer)  
-        return result 
+        result = []
+        search_text = text.lower()             # söktexten med små bokstäver
+
+        for customer in self._customers:
+            customer_name = customer.name.lower()  # kundens namn med små bokstäver
+            if search_text in customer_name:
+                result.append(customer)
+
+        return result
          
 
     def delete_customer(self, customer_id):
