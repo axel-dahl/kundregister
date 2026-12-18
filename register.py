@@ -65,6 +65,8 @@ class CustomerRegister:
                                "", "",
                                customer.sni_code, customer.incorporation_date, customer.org_number]
                     writer.writerow(row)  # writes this customer's row (runs once per customer)
+            print(f"Registret sparades till {path}.")    
+            print(f"Registret lästes in från {path}.") 
         except OSError:
             print(f"Could not save to {path}")
 
@@ -101,6 +103,8 @@ class CustomerRegister:
             print(error)
         except DuplicateCustomerError as error:
             print(error)
+        except IndexError:
+             print("En rad i filen saknar kolumner.")
 
     def find_by_name(self, text):
         """Söker efter kunder på namn. Loopar igenom registrets lista och returnerar en ny lista

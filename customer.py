@@ -32,7 +32,7 @@ class Customer:
 
     @customer_id.setter
     def customer_id(self, value):
-        # Kund-id ska ha ett enhetligt format: C följt av siffror, högst 8 tecken.
+        # Kund-id ska ha ett enhetligt format: Börjar på C, högst 8 tecken.
         # Ett ogiltigt id kastar ValueError, så att kunden aldrig skapas med fel id.
         if not value.startswith("C") or len(value) > 8:
             raise ValueError("Kund-id måste börja på C och får inte vara längre än 8 karaktärer.")
@@ -89,7 +89,7 @@ class CompanyCustomer(Customer):
     def __init__(self, customer_id, name, email, city, risk_rating, sni_code, incorporation_date, org_number):
         # super() kör basklassens __init__, som sätter och validerar de gemensamma attributen
         super().__init__(customer_id, name, email, city, risk_rating)
-        # därefter sätts privatkundens egna attribut
+        # därefter sätts företagskundens egna attribut
         self.sni_code = sni_code
         self.incorporation_date = incorporation_date
         self.org_number = org_number

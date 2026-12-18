@@ -44,7 +44,7 @@ while True:
             if customer_type == "privat":
                  # Om användaren skriver "ja" i input så blir is_pep True. Annars blir den False
                 # och kunden klassas inte som PEP.
-                is_pep = input("PEP (ja/nej): ") == "ja"
+                is_pep = input("PEP (ja/nej): ").lower() == "ja"
                 personal_id = input("Personnummer: ")
                 customer = PrivateCustomer(customer_id, name, email, city,
                                            risk_rating, is_pep, personal_id)
@@ -83,7 +83,7 @@ while True:
 
     elif choice == "5":
         register.save_csv("kunder.csv")
-        print("Registret sparades till kunder.csv.")
+        
 
     elif choice == "6":
         # Ett nytt, tomt kundregister sparas i variabeln "register", dit kundlistan i CSV-filen laddas in som kundobjekt.
@@ -91,10 +91,10 @@ while True:
         # orsakar dubbletter och kastar DuplicateCustomerError.
         register = CustomerRegister()
         register.load_csv("kunder.csv")
-        print("Registret lästes in från kunder.csv.")
+        
 
     elif choice == "0":
-        print("Hej då!")
+        print("Adjö, Välkommen åter!")
         break
 
     else:
