@@ -67,11 +67,10 @@ while True:
             print(f"Kunde inte lägga till kunden: {error}")
         except DuplicateCustomerError as error:
             print(f"Kunde inte lägga till kunden: {error}")
-        except IndexError:                                
-            print("En rad i filen saknar kolumner.")    
+        
 
     elif choice == "2":
-        customer_id = input("Kund-ID att ta bort: ")
+        customer_id = input("Kund-ID att ta bort: ").upper()
         register.delete_customer(customer_id)
 
     elif choice == "3":

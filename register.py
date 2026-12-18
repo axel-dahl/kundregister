@@ -66,7 +66,6 @@ class CustomerRegister:
                                customer.sni_code, customer.incorporation_date, customer.org_number]
                     writer.writerow(row)  # writes this customer's row (runs once per customer)
             print(f"Registret sparades till {path}.")    
-            print(f"Registret lästes in från {path}.") 
         except OSError:
             print(f"Could not save to {path}")
 
@@ -97,6 +96,7 @@ class CustomerRegister:
                     else:
                         raise ValueError(f"Okänd kundtyp: {row[0]}")
                     self.add(customer)
+            print(f"Registret lästes in från {path}.") 
         except FileNotFoundError:
             print(f"The file: {path} could not be found ")
         except ValueError as error:
