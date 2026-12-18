@@ -6,7 +6,9 @@ privat,C64102,Mohammed Rahimi,m.rahimi@mail.example,Örebro,3.5,False,19880722,,
 privat,C79831,Karin Lindqvist,karin.lindqvist@mail.example,Stockholm,6.5,True,19631105,,,
 företag,C86989,Crypto Coin AB,compliance@cryptocoin.example,Göteborg,7.5,,,64990,2025-09-25,559412-3387
 företag,C39290,Norrsken Data AB,ekonomi@norrskendata.exemple,Malmö,2.5,,,62010,2004-02-22,556734-2190
-företag,C35560,Bergström Bygg AB,info@bergstrombygg.example,Västerås,6.0,,,41200,2019-04-11,559203-4471
+företag,C35560,Bergströn Bygg AB,info@bergstrombygg.example,Västerås,6.0,,,41200,2019-04-11,559203-4471
 företag,C48219,Smakfullt Restaurang AB,kontakt@smakfullt.example,Linköping,5.0,,,56101,2016-08-30,559061-2284
 företag,C90374,Nordbok Redovisning AB,ekonomi@nordbok.example,Lund,1.5,,,69201,2008-01-15,556748-9902
 företag,C43451,Bokhandeln AB,böcker@outlook.com,Norrköping,10.0,,,123124,2009-04-03,533192
+privat,C345343,john,john@mail.se,värnamo,5.0,False,123123,,,
+privat,C23445,John,john@doe.com,värnamo,5.0,True,920910,,,

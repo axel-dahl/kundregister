@@ -34,12 +34,16 @@ while True:
         
         try:
             customer_type = input("Typ (privat/företag): ")
-            customer_id = input("Kund-ID: ")
+            customer_id = input("Kund-ID: ").upper()
             name = input("Namn: ")
             email = input("E-post: ")
             city = input("Stad: ")
-            # kundens input konvereras till float eftersom att input alltid tar in text och riskrating ska vara ett tal
-            risk_rating = float(input("Riskrating: "))
+            risk_text = input("Riskrating: ")          
+
+            if "" in [customer_type, customer_id, name, email, city, risk_text]:
+             raise ValueError("Inget fält får vara tomt.")
+
+            risk_rating = float(risk_text)
 
             if customer_type == "privat":
                  # Om användaren skriver "ja" i input så blir is_pep True. Annars blir den False
@@ -63,6 +67,8 @@ while True:
             print(f"Kunde inte lägga till kunden: {error}")
         except DuplicateCustomerError as error:
             print(f"Kunde inte lägga till kunden: {error}")
+        except IndexError:                                
+            print("En rad i filen saknar kolumner.")    
 
     elif choice == "2":
         customer_id = input("Kund-ID att ta bort: ")
